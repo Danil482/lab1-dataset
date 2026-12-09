@@ -38,6 +38,7 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 @media (min-width:720px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border-top:3px solid var(--teal);padding:20px 22px 22px;display:flex;flex-direction:column}
 .card p{margin:0 0 14px}
+.person{margin-top:16px;max-width:720px}
 .label{font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .label{color:var(--teal)}}
 :root[data-theme="dark"] .label{color:var(--teal)}
@@ -79,17 +80,41 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
     <p>The Greeks had two words for time: <i>chronos</i>, the time that passes, and <i>kairos</i>, the right moment to act. Our work is about the second one - estimating, for a given person and a given message, the probability that it gets a response.</p>
     <p>Kairos grew out of PhD research at ITMO University and the course Social Media Analytics, Agents &amp; LLMs. Data collection is sponsored by SOMIN; the research is carried out with partners from the marketing-AI industry.</p>
   </div>
+  <div class="card person">
+    <div class="label">Who runs Kairos</div>
+    <h3>Daniel Onishchenko</h3>
+    <p>Head of Research &amp; Data Science at DEFY Group and PhD candidate in artificial intelligence at ITMO University. He builds AI agents that market and sell and learn from every interaction: agents that see who they are talking to, choose a strategy built for that audience, and rewrite their own rules when results slip.</p>
+    <a class="go" href="https://www.linkedin.com/in/kairos-labs/" rel="noopener">LinkedIn →</a>
+  </div>
 </section>
 
 <section id="research">
   <p class="kicker">Research &amp; data</p>
-  <h2>Open releases.</h2>
+  <h2>Open releases, papers and agents.</h2>
   <div class="grid g3">
     <div class="card">
       <div class="label">Dataset · 2026</div>
       <h3>Kairos Dataset</h3>
       <p>Public LinkedIn authors, their feeds and the media of their posts, with a label for how each post did against its author's usual level. Text pseudonymised, 80/20 author split.</p>
       <a class="go" href="dataset/">Open the dataset →</a>
+    </div>
+    <div class="card">
+      <div class="label">Dataset · 2026</div>
+      <h3>Kairos Outreach</h3>
+      <p>B2B outreach campaigns, the people they reached, the sequence of messages planned for each, and whether they replied. Who replies inside one campaign? Text pseudonymised, 8:1:1 person split.</p>
+      <a class="go" href="outreach/">Open the dataset →</a>
+    </div>
+    <div class="card">
+      <div class="label">Paper · ACM Multimedia 2026</div>
+      <h3>From Crushed Parcels to Root Causes</h3>
+      <p>Agentic multimodal diagnosis that experts can audit: coordinated agents read customer complaints, screenshots and product photos in five languages, find the root cause and hand experts an evidence trail. Expert audit time fell by 66.3 %.</p>
+      <a class="go" href="https://doi.org/10.1145/3767308.3839014" rel="noopener">Read the paper →</a>
+    </div>
+    <div class="card">
+      <div class="label">Agent</div>
+      <h3>EDRA</h3>
+      <p>Experience-Driven Rule Adaptation: a self-improving sales outreach agent. It clusters audiences by professional profile, learns a playbook for each segment and revises it on its own when acceptance drops.</p>
+      <span class="go muted">Paper in preparation</span>
     </div>
     <div class="card">
       <div class="label">In progress</div>
@@ -103,7 +128,51 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <section id="writing">
   <p class="kicker">Writing</p>
   <h2>Notes on AI, marketing and doing research in practice.</h2>
-  <p class="muted">The first articles are on their way.</p>
+  <p>Short reads of the marketing-science papers behind our work, posted on LinkedIn.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>The question is not whether AI will replace market researchers.</h3>
+      <p>It is which parts of the job it should take. Arora, Chakraborty and Nishimura tested this end to end in the Journal of Marketing, across both qualitative and quantitative studies.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533424319872278528/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>People happily let an algorithm pick their stocks.</h3>
+      <p>Very few let it pick their date. Castelo, Bos and Lehmann studied this in the Journal of Marketing Research, across four lab studies with more than 1,400 people and two field studies with more than 56,000.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533424233637539840/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>Engineers judge AI on accuracy.</h3>
+      <p>Customers judge it on how it made them feel. Puntoni, Reczek, Giesler and Botti make this case in the Journal of Marketing.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533424141228609536/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>An AI sales agent can sell as well as your best rep, until the customer finds out it is AI.</h3>
+      <p>Luo, Tong, Fang and Qu ran a field experiment with more than 6,200 customers who received outbound sales calls from either chatbots or people.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533424073591259136/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>Most personalisation changes what you say.</h3>
+      <p>The bigger win can be changing how you say it. Hauser, Urban, Liberali and Braun called this website morphing in Marketing Science.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533423996709818368/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>A/B tests ask you to waste half your traffic on the loser until the test ends.</h3>
+      <p>Schwartz, Bradlow and Fader showed a better way in Marketing Science. They ran a multi-armed bandit across more than 750 million display impressions for a large retail bank.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533423918326390784/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+    <div class="card">
+      <div class="label">LinkedIn · 2026-12-01</div>
+      <h3>Most teams I talk to use AI for one thing: doing the same work faster.</h3>
+      <p>That is only a third of the picture. Huang and Rust&#x27;s framework in the Journal of the Academy of Marketing Science splits marketing AI into three kinds. Mechanical AI automates the repetitive. Thinking AI turns data into decisions.</p>
+      <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7533423739020046336/" rel="noopener">Read on LinkedIn →</a>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -122,9 +191,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <section id="connect">
   <p class="kicker">Connect</p>
   <h2>Using the data, or want to work together?</h2>
-  <p>Request access to the dataset through its page, or reach out on LinkedIn.</p>
+  <p>Request access to a dataset through its page, or reach out on LinkedIn.</p>
   <a class="btn" href="dataset/#download">Request the dataset</a>
-  <a class="btn" href="https://www.linkedin.com/in/danil-onishchenko-30876037a/" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://www.linkedin.com/in/kairos-labs/" rel="noopener">LinkedIn</a>
 </section>
 
 <footer>
