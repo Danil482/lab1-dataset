@@ -161,7 +161,7 @@ html.locked body>.wrap{display:none}
 
 <section id="download">
   <p class="kicker">Download</p>
-  <h2>Six volumes on Google Drive, one password from the course.</h2>
+  <h2>Six volumes, one password, sent to you by e-mail.</h2>
   <div class="split">
     <div>
       <div class="scroll">
@@ -172,13 +172,31 @@ html.locked body>.wrap{display:none}
       </div>
       <p class="note"><b>core</b> (3 volumes): tables, message sequences, campaign plans, profiles, posts, the media manifest, images and PDFs. <b>video</b> (3 volumes): the post videos at 360p. You can work without the video archive.</p>
       <p class="note">Each volume is too large for Google Drive to scan for viruses, so a link opens a warning page first: press <b>Download anyway</b>. Check the file against its SHA-256 afterwards.</p>
+      <p class="note">The code half of the dataset is public: a loader, a check of the release and the fixed split, the baseline and the evaluation, at <a class="dl" href="https://github.com/Danil482/lab2_dataset" rel="noopener">github.com/Danil482/lab2_dataset</a>.</p>
     </div>
     <div class="panel">
-      <p class="kicker">The password</p>
-      <h3>The course gives it.</h3>
-      <p>The volumes are encrypted. The password and the links come with the lab assignment of the ITMO course Social Media Analytics, Agents &amp; LLMs.</p>
-      <p>The code half of the dataset is public: a loader, a check of the release and the fixed split, the baseline and the evaluation.</p>
-      <a class="dl" href="https://github.com/Danil482/lab2_dataset" rel="noopener">github.com/Danil482/lab2_dataset →</a>
+      <p class="kicker">Request the password</p>
+      <h3>Tell us who you are.</h3>
+      <p>The volumes are encrypted. Fill this in and the password arrives at the address you give.</p>
+      <form id="req" novalidate>
+        <input type="hidden" name="dataset" value="lab2">
+        <label class="f">Full name<input name="name" required autocomplete="name"></label>
+        <label class="f">E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label class="f">University or organisation<input name="org" required autocomplete="organization"></label>
+        <label class="f">Role
+          <select name="role" required>
+            <option value="">Choose…</option>
+            <option>ITMO student</option><option>Other student</option>
+            <option>Researcher</option><option>Industry</option><option>Other</option>
+          </select>
+        </label>
+        <label class="f">What will you use it for?<textarea name="purpose" rows="3" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="terms" required><span>I will not try to identify the people or the senders behind the codes, and I will not share the data or the password outside my course or project.</span></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>I agree that SOMIN stores my name, e-mail and answers to manage access to this dataset.</span></label>
+        <button type="submit">Send me the password</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -229,6 +247,8 @@ split.json                the people of each part</pre>
 </div>
 
 <script>
+// The /exec URL of the Apps Script web app that mails the password, the same one as /dataset/ uses.
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMM2MCKxbQStHq67i3IZeehzQVlFGc59ElfDb8s1HloZCIcPSkavm2FNZhcWPW5cGp/exec";
 // The Google Drive file id of each volume, and its size in bytes and SHA-256 from SHA256SUMS.txt.
 const DRIVE_IDS = {
   "lab2_core.7z.001": "1U6mKXMAloCRk2GUbpQAVgyGgTlzOPU-P",
@@ -257,6 +277,38 @@ for (const [name, bytes, sha] of VOLUMES) {
   tr.innerHTML = `<td class="name">${cell}</td><td class="size">${bytes ? (bytes / 1e9).toFixed(1) + " GB" : "—"}</td><td class="hash">${sha || "soon"}</td>`;
   tbody.appendChild(tr);
 }
+
+const form = document.getElementById("req");
+const status = document.getElementById("status");
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  status.className = "status";
+  if (!form.checkValidity()) {
+    status.className = "status err";
+    status.textContent = "Please fill in every field and tick both boxes.";
+    return;
+  }
+  const button = form.querySelector("button");
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+    const out = await res.json();
+    if (out.ok) {
+      status.className = "status ok";
+      status.textContent = "Done. The password is on its way to " + form.email.value + " - check spam too.";
+      form.reset();
+    } else {
+      status.className = "status err";
+      status.textContent = out.error || "Something went wrong. Try again later.";
+    }
+  } catch (e) {
+    status.className = "status err";
+    status.textContent = "Could not reach the server. Try again later.";
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
