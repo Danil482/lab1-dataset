@@ -161,7 +161,7 @@ html.locked body>.wrap{display:none}
 
 <section id="download">
   <p class="kicker">Download</p>
-  <h2>Seven volumes on Google Drive, one password from the course.</h2>
+  <h2>Six volumes on Google Drive, one password from the course.</h2>
   <div class="split">
     <div>
       <div class="scroll">
@@ -170,7 +170,7 @@ html.locked body>.wrap{display:none}
         <tbody id="files"></tbody>
       </table>
       </div>
-      <p class="note"><b>core</b> (4 volumes): tables, message sequences, campaign plans, profiles, posts, the media manifest, images and PDFs. <b>video</b> (3 volumes): the post videos at 360p. You can work without the video archive.</p>
+      <p class="note"><b>core</b> (3 volumes): tables, message sequences, campaign plans, profiles, posts, the media manifest, images and PDFs. <b>video</b> (3 volumes): the post videos at 360p. You can work without the video archive.</p>
       <p class="note">Each volume is too large for Google Drive to scan for viruses, so a link opens a warning page first: press <b>Download anyway</b>. Check the file against its SHA-256 afterwards.</p>
     </div>
     <div class="panel">
@@ -229,17 +229,22 @@ split.json                the people of each part</pre>
 </div>
 
 <script>
-// Fill these in when the volumes are on Google Drive: the file id of each volume, its size in
-// bytes and its SHA-256 from SHA256SUMS.txt.
-const DRIVE_IDS = {};
+// The Google Drive file id of each volume, and its size in bytes and SHA-256 from SHA256SUMS.txt.
+const DRIVE_IDS = {
+  "lab2_core.7z.001": "1U6mKXMAloCRk2GUbpQAVgyGgTlzOPU-P",
+  "lab2_core.7z.002": "1k0WN-3Urg_NysHBOw8DPF-XNCt9XX3CS",
+  "lab2_core.7z.003": "14p6skqp5awbkxFUk_pef1ryySJow3Iaj",
+  "lab2_video.7z.001": "1oABqTTsYcvN24F_5eqeOiuzDcyfTsgr7",
+  "lab2_video.7z.002": "1b92uP3kB-mzS_APisKsGwZIh6m1uiqR1",
+  "lab2_video.7z.003": "1hMXAF5chncKbsusX8B8Hi7kOXcY1xjKy",
+};
 const VOLUMES = [
-  ["lab2_core.7z.001", null, null],
-  ["lab2_core.7z.002", null, null],
-  ["lab2_core.7z.003", null, null],
-  ["lab2_core.7z.004", null, null],
-  ["lab2_video.7z.001", null, null],
-  ["lab2_video.7z.002", null, null],
-  ["lab2_video.7z.003", null, null],
+  ["lab2_core.7z.001", 10737418240, "dfcbd7ded48ba8508e2f5d86d9bf4fefc2c45d5725e925dad0abbf8600be0e5c"],
+  ["lab2_core.7z.002", 10737418240, "ef4c54de78f545f09288ba7060e4216964a89db3bf81876a33354cf980af1e23"],
+  ["lab2_core.7z.003", 9563143576, "34639aea6188a9e803d3964671d7936097a6a91cda980a3decd83507b16e9fc5"],
+  ["lab2_video.7z.001", 10737418240, "329615f89ce2a67f36b7e10e9a2b2cb4db0241d0a68a7cfb22e9f6921a3631ac"],
+  ["lab2_video.7z.002", 10737418240, "e86294b90694cbfe2bf96f5ed7126dcd6ed355c20b91546c0bc5450df12828f3"],
+  ["lab2_video.7z.003", 1236288821, "46c673d2788f3ec4eee7bf3de3b84e5269a4454d1dc5cf40db649b6bca10c9d9"],
 ];
 
 const tbody = document.getElementById("files");
