@@ -137,7 +137,7 @@ html.locked body>.wrap{display:none}
     <div class="card"><div class="label">Authors</div><div class="num">5,433</div><p>Profiles with their feeds, coded as <code>AUTHOR_xxxx</code>.</p></div>
     <div class="card"><div class="label">Posts</div><div class="num">151,351</div><p>Feeds as served, reposts included.</p></div>
     <div class="card"><div class="label">Labelled</div><div class="num">89,018</div><p>Posts with the author's own counters and five earlier posts.</p></div>
-    <div class="card"><div class="label">Media files</div><div class="num">161,589</div><p>Images, videos, PDFs, pages, avatars and logos - each stored once.</p></div>
+    <div class="card"><div class="label">Media files</div><div class="num">215,584</div><p>Images, videos, PDFs, pages, avatars and logos - each stored once.</p></div>
   </div>
 </section>
 
@@ -152,8 +152,8 @@ html.locked body>.wrap{display:none}
     </div>
     <div class="panel">
       <p class="kicker">Split</p>
-      <h3>80 / 20 by author, seed 42.</h3>
-      <p>Train: 3,295 authors, 71,395 labelled posts. Test: 824 authors, 17,623 posts. All posts of one author sit on one side. The cutoffs are fitted on train and applied unchanged to test.</p>
+      <h3>8 : 1 : 1 by author, seed 42.</h3>
+      <p>Each author has one target: the last own post at least 30 days old at the crawl. Train: 3,268 target authors and 1,229 context authors, every labelled post. Validation: 409 targets, to choose a model. Test: 409 targets, read once. All posts of one author sit in one part. <code>split_811.json</code> holds it, and the README in the archive explains each part.</p>
       <p>Plain reposts carry the original's counters, so they have no label and do not count towards the level.</p>
     </div>
   </div>
@@ -161,7 +161,7 @@ html.locked body>.wrap{display:none}
 
 <section id="download">
   <p class="kicker">Download</p>
-  <h2>Sixteen volumes, one password, sent to you by e-mail.</h2>
+  <h2>Eleven volumes, one password, sent to you by e-mail.</h2>
   <div class="split">
     <div>
       <div class="scroll">
@@ -170,7 +170,8 @@ html.locked body>.wrap{display:none}
         <tbody id="files"></tbody>
       </table>
       </div>
-      <p class="note"><b>core</b> (5 volumes, 50.5 GB): text, labels, manifest, images and PDFs. <b>video</b> (11 volumes, 114.1 GB): the post videos. You can work without the video archive.</p>
+      <p class="note"><b>core</b> (7 volumes, 66.2 GB): text, labels, split, manifest, images and PDFs. <b>video</b> (4 volumes, 38.6 GB): the post videos as 360p copies. You can work without the video archive.</p>
+      <p class="note"><b>Second build, December 2026:</b> the 8 : 1 : 1 split, the media that were missing, videos as 360p copies, and a new password. Volumes and the password of the first build do not open it.</p>
       <p class="note">Each volume is too large for Google Drive to scan for viruses, so a link opens a warning page first: press <b>Download anyway</b>. Check the file against its SHA-256 afterwards.</p>
     </div>
     <div class="panel">
@@ -218,7 +219,8 @@ posts/AUTHOR_xxxx.json      feeds, urn = post code
 media/&lt;ab&gt;/&lt;sha256&gt;.&lt;ext&gt;  media, once per file
 media/manifest.jsonl        post → file
 labels.csv                  author, post, split, label
-split.json                  authors and cutoffs</pre>
+split_811.json              the official split
+split.json                  the 80 / 20 split of the first build</pre>
       </div>
     </div>
   </div>
@@ -245,41 +247,31 @@ split.json                  authors and cutoffs</pre>
 // Fill these two in before publishing.
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMM2MCKxbQStHq67i3IZeehzQVlFGc59ElfDb8s1HloZCIcPSkavm2FNZhcWPW5cGp/exec";          // the /exec URL of the Apps Script web app
 const DRIVE_IDS = {
-  "lab1_core.7z.001": "1UEuzJOPCCnMlXW0atu9zbsAYdMNWhmXM",
-  "lab1_core.7z.002": "1YuGKAOXY1SUowWqBanxKnBHG7TB0UOo3",
-  "lab1_core.7z.003": "1sL-tE0Vn4aK76pDcbt0DhpTjCwzaYwyt",
-  "lab1_core.7z.004": "1BMSLb--9ATnX8r5q2u6HlqB3Dtdas7SA",
-  "lab1_core.7z.005": "1gG-7MP81j-LOUB7CdxU3Qci5R9cbMrW1",
-  "lab1_video.7z.001": "1d8j2W5eC713ezHDKVs7OS0_QZMQgn53w",
-  "lab1_video.7z.002": "1Es6zlkTVnoYZSWiCNK6EAvA_Bw_2S6E1",
-  "lab1_video.7z.003": "1WQTlHLxJTtyKodZd3uNRMrlFfD36hNhw",
-  "lab1_video.7z.004": "1LmS62s2njf23OciH_j3Lx6Br0FrStOna",
-  "lab1_video.7z.005": "1IdvWPyuVt0Lek7J8TMiC1kT1Q-UA2DeQ",
-  "lab1_video.7z.006": "1lNINYeANj1KFRbriaZWP20i6xyER9MQC",
-  "lab1_video.7z.007": "1tBP_SPtvmrn6AefJJf-au4foWQNRrsD3",
-  "lab1_video.7z.008": "1wdlxZ1D64-o52YTLkWDYL18AyUJcWWlQ",
-  "lab1_video.7z.009": "1kMAhwZ3lX9xPEV6K1bZn3wPhJF417YDU",
-  "lab1_video.7z.010": "1xtXoN_PeT4j5sNz0OmbNtgvfejszqAoo",
-  "lab1_video.7z.011": "1Q4UL9RNd2kVq-_2xSnk3nDRwMAikSlcf",
+  "lab1_core.7z.001": "1Zx7I3q7EJvOLfvjrvUYuOLOxysST0p3G",
+  "lab1_core.7z.002": "1LcSUrf8EWXxrIRRNV9uzYC5g8QAh5_2B",
+  "lab1_core.7z.003": "1NIvYA3tRK72wtjDrX5W15HbB4sbEybon",
+  "lab1_core.7z.004": "1PRhXfdHvqAmQIFj7LroCYFlAOM53tVBL",
+  "lab1_core.7z.005": "1mK3C6DZXW84n6FjXN80TMa7YX3uSf78Z",
+  "lab1_core.7z.006": "15BB_7aI0YxQ9adFvuefxzXytJOqntqDN",
+  "lab1_core.7z.007": "10ykHPUz-qYc0Xi9b6wSJX4cUIcQQ3jK-",
+  "lab1_video.7z.001": "1p_xFSIksMxwhjWEhqL76HCJsVDIUZ60P",
+  "lab1_video.7z.002": "13Wpk5egOBv-d-GVRvJzf9csgBFvKvVfu",
+  "lab1_video.7z.003": "1M3Qp9Mx0dkIQGEcbRglqGBr7Vpi73rDQ",
+  "lab1_video.7z.004": "1dm4uJF5x0LMVMgFAZmfPFDLXZSqZveQK"
 };
 
 const VOLUMES = [
-  ["lab1_core.7z.001",10737418240,"06085b5df908e9f15d7b611a74c1d07674e3433d3f0d4eb319ebfc781ef6de05"],
-  ["lab1_core.7z.002",10737418240,"62361a5b1987099896c2a1519deb547789c66ef6fe1c42fb12dcf7f6df2454ea"],
-  ["lab1_core.7z.003",10737418240,"8f827268da54dfac0967e67d0d44be6b34005a8d0f5314a8906dcf5681fed153"],
-  ["lab1_core.7z.004",10737418240,"8f2b214dab49a32390086b131278edb9b7480aa3937589cacffd722af63234b6"],
-  ["lab1_core.7z.005",7531318585,"0f0f3762f5f6ede3c33b5d519115da7aea175e9e901efd139988db463e005200"],
-  ["lab1_video.7z.001",10737418240,"1ff66987a8cd8d243c73c60a7cff4a628e24e7ee31f74050f57aced3774b82c0"],
-  ["lab1_video.7z.002",10737418240,"2f761f7546c8bdb2143d6b12b0f099125a8ad14c32760d15e21d40e331aa9824"],
-  ["lab1_video.7z.003",10737418240,"40c7ade5566833c8f0c6fec5fc94c07b8478ba36d7113f840a7ef6f2811aa934"],
-  ["lab1_video.7z.004",10737418240,"012e98e4c2bc7128e33ff883175e83e326358733b464f006504a7751b558ba32"],
-  ["lab1_video.7z.005",10737418240,"74f70c823380912ba11fafb5c2030b4137a3a54f359c2b54821b23bc02b43d3c"],
-  ["lab1_video.7z.006",10737418240,"97ae358d0da3fdeac558a38a7ceaf9c7c4b72d8b21d2dd89fd9342182b842c11"],
-  ["lab1_video.7z.007",10737418240,"f595af171a360c0a0a2809a064cdd6f6dd5d7e83cde7a81f409459d14ea2de9a"],
-  ["lab1_video.7z.008",10737418240,"d37579e6b4af733614ad761a74b6ae499e3c58993e86145b018cc703368da0ad"],
-  ["lab1_video.7z.009",10737418240,"5ef344b8d5666833ad388118470fb45551c33bfa353178296f0761eeb9e80c15"],
-  ["lab1_video.7z.010",10737418240,"f9252be27cd6e4acc9bb34ca1bd2775b978bfa20bec50a0fd86d55f826846ae9"],
-  ["lab1_video.7z.011",6733646023,"f6e1efa4f95e388ec8b88737946fd5e29813f653c8e24ef2c972d20ebf7bfbd1"],
+  ["lab1_core.7z.001",10737418240,"469a4fdb7d0cdcd74d4dde498f7de2371d3e510f60cbf0936d8240227ed357c3"],
+  ["lab1_core.7z.002",10737418240,"af0e90b6222bb2d444ceebebd45a5d23d9587cd6a741d09435d1e2c75936019a"],
+  ["lab1_core.7z.003",10737418240,"dd09644af9bba9f14fad1cf2a8a8a8f96b8e2611fe714d48f701ea3cc24bede2"],
+  ["lab1_core.7z.004",10737418240,"1c37ff9a6c324fc326f63b58383656762dba87641414efcb440a1c31aa624b69"],
+  ["lab1_core.7z.005",10737418240,"517aad9638a17e4d783e7d065ba79f749ddc0102aa90339b76162454101d4077"],
+  ["lab1_core.7z.006",10737418240,"04b25cef7ad2c3c78b383c2cdbeeff9283b507bd0912cb53abf7952ea9bb1b07"],
+  ["lab1_core.7z.007",1818961193,"e8466a72a254d7a3c4a316010a17e279d4d31e064bb0b873fed7d5c7fa7e408b"],
+  ["lab1_video.7z.001",10737418240,"4fbbab30b898ec5f54deacbfacfb780b17f31e0b8874b13f31bc9779e07dcd7d"],
+  ["lab1_video.7z.002",10737418240,"82a06bc77550e96daff98c61335d220419e2c2542c88f321ab6dcb1e1cb9a8c1"],
+  ["lab1_video.7z.003",10737418240,"c6e90e40f88109fe1bb4af34e47df531ecc9bfc18e67bbf75347d9caf4d228d9"],
+  ["lab1_video.7z.004",6364437927,"0aa5909d5638c916843f320279a4be128c4ca3eb47970ffc60c03584f99e3809"]
 ];
 
 const tbody = document.getElementById("files");
